@@ -1,20 +1,18 @@
 # app.py
 # Application Najat - Bac Maroc pour Streamlit Cloud
-# Lancer localement: streamlit run app.py
-# Déployer sur: https://streamlit.app
+# Version corrigée
 
 import streamlit as st
 import pandas as pd
 import datetime
-import random
 from streamlit_option_menu import option_menu
 
-# Configuration de la page
+# Configuration de la page - CORRIGÉE
 st.set_page_config(
     page_title="Najat - Bac Maroc",
     page_icon="📚",
-    layout="mobile",
-    initial_sidebar_state="collapsed"
+    layout="centered",  # Changé de "mobile" à "centered"
+    initial_sidebar_state="collapsed"  # Ce paramètre existe bien
 )
 
 # --- DONNÉES MOCKÉES ---
@@ -66,10 +64,14 @@ SCHOOLS = [
 ]
 
 FICHES = [
-    {"title": "Les nombres complexes", "subject": "Mathématiques", "description": "Cours complet + exercices types bac", "content": "🔢 **Définition**\nUn nombre complexe s'écrit z = a + ib où a et b sont réels.\n\n📌 **Forme algébrique**\n- Partie réelle: Re(z) = a\n- Partie imaginaire: Im(z) = b\n\n📌 **Conjugué**\nz̄ = a - ib\n\n📌 **Module**\n|z| = √(a² + b²)"},
-    {"title": "La photosynthèse", "subject": "SVT", "description": "Processus, équation, facteurs influençant", "content": "🌿 **Définition**\nLa photosynthèse est le processus par lequel les plantes produisent leur matière organique.\n\n📌 **Équation bilan**\n6 CO₂ + 6 H₂O → C₆H₁₂O₆ + 6 O₂\n\n📌 **Facteurs influençant**\n- Lumière (intensité, durée)\n- Température\n- Concentration en CO₂"},
-    {"title": "La Seconde Guerre mondiale", "subject": "Histoire", "description": "Contexte, dates clés, conséquences sur le Maroc", "content": "📅 **Dates clés**\n- 1939: Invasion de la Pologne\n- 1940: Défaite française\n- 1942: Débarquement allié au Maroc (Opération Torch)\n\n🇲🇦 **Conséquences pour le Maroc**\n- Présence américaine à Casablanca\n- Déclenchement du nationalisme marocain moderne"},
-    {"title": "Les acides et bases", "subject": "Physique-Chimie", "description": "pH, indicateurs colorés, réactions", "content": "🧪 **Définition (Brønsted)**\n- Acide: donneur de proton H⁺\n- Base: accepteur de proton\n\n📌 **Échelle de pH**\n- pH < 7: acide\n- pH = 7: neutre\n- pH > 7: basique\n\n📌 **Indicateurs colorés**\n- BBT: jaune (acide) → bleu (basique)\n- Phénolphtaléine: incolore (acide) → rose (basique)"}
+    {"title": "Les nombres complexes", "subject": "Mathématiques", "description": "Cours complet + exercices types bac", 
+     "content": "🔢 **Définition**\nUn nombre complexe s'écrit z = a + ib où a et b sont réels.\n\n📌 **Forme algébrique**\n- Partie réelle: Re(z) = a\n- Partie imaginaire: Im(z) = b\n\n📌 **Conjugué**\nz̄ = a - ib\n\n📌 **Module**\n|z| = √(a² + b²)"},
+    {"title": "La photosynthèse", "subject": "SVT", "description": "Processus, équation, facteurs influençant", 
+     "content": "🌿 **Définition**\nLa photosynthèse est le processus par lequel les plantes produisent leur matière organique.\n\n📌 **Équation bilan**\n6 CO₂ + 6 H₂O → C₆H₁₂O₆ + 6 O₂\n\n📌 **Facteurs influençant**\n- Lumière (intensité, durée)\n- Température\n- Concentration en CO₂"},
+    {"title": "La Seconde Guerre mondiale", "subject": "Histoire", "description": "Contexte, dates clés, conséquences sur le Maroc", 
+     "content": "📅 **Dates clés**\n- 1939: Invasion de la Pologne\n- 1940: Défaite française\n- 1942: Débarquement allié au Maroc (Opération Torch)\n\n🇲🇦 **Conséquences pour le Maroc**\n- Présence américaine à Casablanca\n- Déclenchement du nationalisme marocain moderne"},
+    {"title": "Les acides et bases", "subject": "Physique-Chimie", "description": "pH, indicateurs colorés, réactions", 
+     "content": "🧪 **Définition (Brønsted)**\n- Acide: donneur de proton H⁺\n- Base: accepteur de proton\n\n📌 **Échelle de pH**\n- pH < 7: acide\n- pH = 7: neutre\n- pH > 7: basique\n\n📌 **Indicateurs colorés**\n- BBT: jaune (acide) → bleu (basique)\n- Phénolphtaléine: incolore (acide) → rose (basique)"}
 ]
 
 EVALUATIONS = [
@@ -89,17 +91,12 @@ if 'quiz_score' not in st.session_state:
     st.session_state.quiz_score = 0
 if 'quiz_answers' not in st.session_state:
     st.session_state.quiz_answers = {}
-if 'current_tab' not in st.session_state:
-    st.session_state.current_tab = "home"
 
 # --- FONCTIONS UTILITAIRES ---
 def calculate_moyenne_generale():
     total = sum(data["moyenne"] * data["coefficient"] for data in SUBJECTS_DATA.values())
     coef_total = sum(data["coefficient"] for data in SUBJECTS_DATA.values())
     return round(total / coef_total, 1)
-
-def show_progress_bar(percent, color="#4ECDC4"):
-    return st.progress(percent/100)
 
 def afficher_carte(titre, valeur, icone="📊", couleur="#4ECDC4"):
     st.markdown(f"""
@@ -117,13 +114,11 @@ st.markdown("""
     .stApp {
         max-width: 500px;
         margin: 0 auto;
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     }
     .main > div {
         background: white;
         border-radius: 25px 25px 0 0;
         padding: 20px;
-        min-height: 100vh;
     }
     .stButton > button {
         background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
@@ -148,6 +143,13 @@ st.markdown("""
     hr {
         margin: 20px 0;
     }
+    /* Cacher la sidebar par défaut */
+    [data-testid="stSidebarNav"] {
+        display: none;
+    }
+    [data-testid="collapsedControl"] {
+        display: none;
+    }
 </style>
 """, unsafe_allow_html=True)
 
@@ -156,21 +158,22 @@ selected = option_menu(
     menu_title=None,
     options=["🏠 Accueil", "📊 Matières", "📅 Planning", "📝 Quiz", "📚 Fiches", "🎓 Orientation", "👤 Profil"],
     icons=["house", "graph-up", "calendar", "question-circle", "book", "compass", "person"],
-    orientation="horizontal",
+    menu_icon="cast",
     default_index=0,
+    orientation="horizontal",
     styles={
-        "container": {"padding": "0!important", "background-color": "white", "border-radius": "0"},
+        "container": {"padding": "0!important", "background-color": "#fafafa", "border-radius": "10px"},
         "icon": {"color": "#667eea", "font-size": "18px"},
         "nav-link": {"font-size": "12px", "text-align": "center", "margin": "0px", "--hover-color": "#eee"},
-        "nav-link-selected": {"background-color": "#667eea"},
+        "nav-link-selected": {"background-color": "#667eea", "color": "white"},
     }
 )
 
 # --- ÉCRAN ACCUEIL ---
 if selected == "🏠 Accueil":
-    st.markdown(f"# 📚 Najat - Bac Maroc")
+    st.markdown("# 📚 Najat - Bac Maroc")
     st.markdown(f"### Bonjour {st.session_state.user_name} !")
-    st.markdown(f"*On révise quoi aujourd'hui ?*")
+    st.markdown("*On révise quoi aujourd'hui ?*")
     
     col1, col2, col3 = st.columns(3)
     with col1:
@@ -178,62 +181,72 @@ if selected == "🏠 Accueil":
     with col2:
         afficher_carte("Moyenne", f"{calculate_moyenne_generale()}/20", "📈", "#4ECDC4")
     with col3:
-        semaines_restantes = (datetime.date(2026, 6, 10) - datetime.date.today()).days
-        afficher_carte("Jours avant Bac", max(0, semaines_restantes), "⏰", "#FF6B6B")
+        jours_bac = (datetime.date(2026, 6, 10) - datetime.date.today()).days
+        afficher_carte("Jours avant Bac", max(0, jours_bac), "⏰", "#FF6B6B")
     
     st.markdown("---")
     
     if st.button("🎯 Quiz du jour +150 XP", use_container_width=True):
         st.session_state.quiz_score = 0
         st.session_state.quiz_answers = {}
-        st.success("🎉 +150 XP ! Lance le quiz dans l'onglet Quiz !")
         st.session_state.user_xp += 150
+        st.success("🎉 +150 XP ! Lance le quiz dans l'onglet Quiz !")
+        st.balloons()
     
     if st.button("📸 Révision avec IA", use_container_width=True):
-        st.info("Prends en photo ta leçon → génération automatique de fiche et quiz")
+        st.info("📸 Prends en photo ta leçon → l'IA génère automatiquement fiche et quiz personnalisés !")
     
     st.markdown("---")
     st.markdown("### 🎯 À toi de jouer !")
     
     col1, col2 = st.columns(2)
     with col1:
-        st.markdown("📚 **Tes quiz**")
-        st.markdown("💪 **Réussis ton année**")
+        st.info("📚 **Tes quiz**\nEntraîne-toi quotidiennement")
+        st.success("💪 **Réussis ton année**\nSuis ta progression")
     with col2:
-        st.markdown("🎓 **Ton test d'orientation**")
-        st.markdown("📍 **Trouve ta voie**")
+        st.warning("🎓 **Test d'orientation**\nTrouve ta voie")
+        st.error("📍 **Trouve ta voie**\nÉcoles et métiers")
     
     st.markdown("---")
     st.info("📰 **À la une** : Les inscriptions au bac 2026 commencent le 15 mars")
+    
+    # Classement
+    with st.expander("🏆 Classement national"):
+        st.markdown("1. 🥇 Ahmed - 8450 XP")
+        st.markdown("2. 🥈 Salma - 7320 XP")
+        st.markdown("3. 🥉 Yassine - 6980 XP")
+        st.markdown(f"**{st.session_state.user_xp}** - {st.session_state.user_name}")
 
 # --- ÉCRAN MATIÈRES ---
 elif selected == "📊 Matières":
     st.markdown("## 📊 Mes résultats par matière")
     
     moy_generale = calculate_moyenne_generale()
-    st.metric("Moyenne générale", f"{moy_generale}/20", 
-              delta=f"{moy_generale - 12:.1f} points" if moy_generale > 12 else f"{moy_generale - 12:.1f} points")
+    st.metric("📈 Moyenne générale", f"{moy_generale}/20", 
+              delta=f"+{moy_generale - 12:.1f}" if moy_generale > 12 else f"{moy_generale - 12:.1f}")
     
-    df = pd.DataFrame([
-        {"Matière": subj, "Moyenne": data["moyenne"], "Coefficient": data["coefficient"], "Progression": f"{data['progress']}%"}
-        for subj, data in SUBJECTS_DATA.items()
-    ])
-    st.dataframe(df, use_container_width=True, hide_index=True)
+    st.markdown("### 📋 Détail des matières")
     
-    st.markdown("### 📈 Progression par matière")
     for subj, data in SUBJECTS_DATA.items():
-        col1, col2 = st.columns([2, 3])
-        with col1:
-            st.markdown(f"**{subj}**\n{data['moyenne']}/20")
-        with col2:
+        with st.container():
+            col1, col2, col3 = st.columns([2, 1, 1])
+            with col1:
+                st.markdown(f"**{subj}**")
+            with col2:
+                st.markdown(f"📊 {data['moyenne']}/20")
+            with col3:
+                st.markdown(f"⚖️ Coef {data['coefficient']}")
             st.progress(data['progress']/100)
+            st.markdown("---")
     
     if st.button("📊 Voir statistiques détaillées"):
-        st.session_state.show_stats = True
         st.markdown("#### 🎯 Matières à améliorer")
         faibles = [(subj, data["moyenne"]) for subj, data in SUBJECTS_DATA.items() if data["moyenne"] < 12]
-        for subj, note in faibles:
-            st.warning(f"⚠️ {subj}: {note}/20")
+        if faibles:
+            for subj, note in faibles:
+                st.warning(f"⚠️ {subj}: {note}/20 - Besoin de révision !")
+        else:
+            st.success("🎉 Félicitations ! Toutes tes matières sont au-dessus de 12/20 !")
 
 # --- ÉCRAN PLANNING ---
 elif selected == "📅 Planning":
@@ -255,75 +268,85 @@ elif selected == "📅 Planning":
                 elif jours_restants == 0:
                     st.markdown("🔴 **AUJOURD'HUI**")
                 else:
-                    st.markdown(f"⏰ J-{jours_restants}")
+                    st.markdown(f"⏰ **J-{jours_restants}**")
             
             if st.button(f"📖 Réviser {eval_['subject']}", key=f"reviser_{eval_['subject']}"):
-                st.success(f"Révision planifiée pour {eval_['subject']}")
+                st.success(f"✅ Révision planifiée pour {eval_['subject']} le {eval_['date']}")
             st.markdown("---")
     
-    if st.button("📅 Ajouter au calendrier Google"):
-        st.info("Calendrier synchronisé avec succès")
+    if st.button("📅 Exporter vers Google Calendar"):
+        st.info("🔗 Lien de synchronisation généré ! Ajoute ce calendrier à ton agenda.")
 
 # --- ÉCRAN QUIZ ---
 elif selected == "📝 Quiz":
     st.markdown("## 📝 Quiz de révision")
     
-    quiz_index = st.selectbox("Choisis un quiz", range(len(QUIZZES)), format_func=lambda x: f"Quiz {x+1}: {QUIZZES[x]['question'][:40]}...")
-    quiz = QUIZZES[quiz_index]
+    # Sélection du quiz
+    quiz_titles = [f"Quiz {i+1}: {q['question'][:50]}..." for i, q in enumerate(QUIZZES)]
+    quiz_choice = st.selectbox("Choisis un thème", range(len(QUIZZES)), format_func=lambda x: quiz_titles[x])
+    
+    quiz = QUIZZES[quiz_choice]
     
     st.markdown(f"### {quiz['question']}")
     
-    selected_option = st.radio("Choisis ta réponse :", quiz['options'], key=f"quiz_{quiz_index}")
+    user_answer = st.radio("Choisis ta réponse :", quiz['options'], key=f"quiz_answer_{quiz_choice}")
     
-    if st.button("✅ Valider ma réponse"):
-        correct_index = quiz['options'][quiz['correct']]
-        if selected_option == correct_index:
-            st.session_state.quiz_score += 1
+    if st.button("✅ Valider ma réponse", key=f"validate_{quiz_choice}"):
+        if user_answer == quiz['options'][quiz['correct']]:
             st.success(f"✓ Correct ! {quiz['explanation']}")
+            st.balloons()
         else:
-            st.error(f"✗ Incorrect. La bonne réponse était : {correct_index}\n\n{quiz['explanation']}")
+            correct_answer = quiz['options'][quiz['correct']]
+            st.error(f"✗ Incorrect. La bonne réponse était : {correct_answer}\n\n{quiz['explanation']}")
     
-    # Progression du quiz
-    if st.session_state.quiz_score > 0:
-        st.markdown(f"**Score actuel:** {st.session_state.quiz_score} points")
-    
-    # Tous les quiz de révision
+    # Score total
     st.markdown("---")
-    st.markdown("### 📋 Tous les quiz disponibles")
-    for idx, q in enumerate(QUIZZES):
-        with st.expander(f"Quiz {idx+1}: {q['question'][:60]}..."):
-            st.write(q['question'])
+    st.markdown(f"🏆 **Score total**: {st.session_state.quiz_score} points")
+    
+    # Tous les quiz
+    with st.expander("📋 Voir tous les quiz"):
+        for idx, q in enumerate(QUIZZES):
+            st.markdown(f"**{idx+1}. {q['question']}**")
             for opt in q['options']:
-                st.write(f"• {opt}")
-            if st.button(f"Commencer ce quiz", key=f"start_{idx}"):
-                st.info(f"Lance le quiz {idx+1} depuis le menu déroulant ci-dessus !")
+                st.write(f"   • {opt}")
+            st.markdown("---")
 
 # --- ÉCRAN FICHES ---
 elif selected == "📚 Fiches":
     st.markdown("## 📚 Fiches essentielles")
-    st.caption("+150 fiches déjà faites selon le programme marocain")
+    st.caption("✨ +150 fiches disponibles selon le programme officiel marocain")
     
     for idx, fiche in enumerate(FICHES):
         with st.expander(f"📖 {fiche['title']} - {fiche['subject']}"):
-            st.markdown(fiche['description'])
+            st.markdown(f"**📌 Description:** {fiche['description']}")
+            st.markdown("---")
             st.markdown(fiche['content'])
             col1, col2 = st.columns(2)
             with col1:
-                if st.button(f"📥 Télécharger PDF", key=f"dl_{idx}"):
-                    st.success("Fiche téléchargée")
+                if st.button(f"📥 Sauvegarder", key=f"save_{idx}"):
+                    st.success("💾 Fiche sauvegardée dans tes favoris !")
             with col2:
-                if st.button(f"⭐ Ajouter aux favoris", key=f"fav_{idx}"):
-                    st.success("Ajoutée aux favoris")
+                if st.button(f"⭐ Quiz associé", key=f"quiz_{idx}"):
+                    st.info("🎯 Lance le quiz correspondant dans l'onglet Quiz !")
     
-    if st.button("📚 Voir toutes les 150 fiches"):
-        st.info("Bibliothèque complète : Mathématiques, SVT, PC, Histoire, Anglais, Philosophie")
+    if st.button("📚 Voir la bibliothèque complète"):
+        st.info("""
+        📖 **Bibliothèque Najat (150 fiches)**  
+        - Mathématiques: 35 fiches  
+        - Physique-Chimie: 28 fiches  
+        - SVT: 25 fiches  
+        - Histoire-Géographie: 22 fiches  
+        - Français: 18 fiches  
+        - Anglais: 12 fiches  
+        - Philosophie: 10 fiches
+        """)
 
 # --- ÉCRAN ORIENTATION ---
 elif selected == "🎓 Orientation":
     st.markdown("## 🎓 Trouve ta voie")
     st.markdown("### Écoles et universités au Maroc")
     
-    filtre_type = st.selectbox("Filtrer par type", ["Toutes", "Grande École", "Université"])
+    filtre_type = st.selectbox("Filtrer par type d'établissement", ["Toutes", "Grande École", "Université"])
     
     filtered_schools = [s for s in SCHOOLS if filtre_type == "Toutes" or s["type"] == filtre_type]
     
@@ -331,42 +354,63 @@ elif selected == "🎓 Orientation":
         with st.container():
             col1, col2 = st.columns([3, 1])
             with col1:
-                st.markdown(f"**{school['name']}**")
-                st.caption(f"📍 {school['city']} | 📚 {school['domain']}")
+                st.markdown(f"**🏫 {school['name']}**")
+                st.caption(f"📍 {school['city']} | 📚 {school['domain']} | 🏷️ {school['type']}")
             with col2:
-                st.markdown(f"🎯 {school['min_avg']}/20")
+                if school['min_avg'] <= calculate_moyenne_generale():
+                    st.success(f"✅ {school['min_avg']}/20")
+                else:
+                    st.warning(f"🎯 {school['min_avg']}/20")
             
-            if st.button(f"En savoir plus", key=f"school_{school['name']}"):
-                st.info(f"📌 Filière: {school['domain']}\n• Moyenne minimale: {school['min_avg']}/20\n• Ville: {school['city']}\n• Type: {school['type']}")
+            if st.button(f"ℹ️ En savoir plus", key=f"school_{school['name']}"):
+                st.info(f"""
+                **{school['name']}**  
+                - 📚 Domaine: {school['domain']}  
+                - 🎯 Moyenne minimale: {school['min_avg']}/20  
+                - 📍 Ville: {school['city']}  
+                - 🏷️ Type: {school['type']}  
+                
+                📝 **Conditions d'admission:** Baccalauréat avec mention  
+                💰 **Frais:** Variable selon l'établissement  
+                """)
             st.markdown("---")
     
-    st.markdown("### 🔍 Test d'orientation")
-    if st.button("🎯 Lancer le test d'orientation"):
-        st.info("Test de 20 questions pour découvrir la filière qui te correspond")
+    st.markdown("### 🔍 Test d'orientation personnalisé")
+    if st.button("🚀 Lancer le test d'orientation", use_container_width=True):
+        st.info("📋 Test de 20 questions pour découvrir la filière qui te correspond le mieux ! (Bientôt disponible)")
 
 # --- ÉCRAN PROFIL ---
 elif selected == "👤 Profil":
     st.markdown("## 👤 Mon profil")
     
-    # Formulaire d'édition
-    new_name = st.text_input("Nom d'utilisateur", st.session_state.user_name)
+    # Édition du profil
+    new_name = st.text_input("👋 Nom d'utilisateur", st.session_state.user_name)
     if new_name != st.session_state.user_name:
         st.session_state.user_name = new_name
     
-    filiere = st.selectbox("Filière", ["Sciences Mathématiques", "Sciences Physiques", "SVT", "Sciences Économiques", "Lettres"])
+    filiere = st.selectbox("🎓 Filière", 
+                          ["Sciences Mathématiques A", "Sciences Mathématiques B", 
+                           "Sciences Physiques", "SVT", "Sciences Économiques", "Lettres"])
     
     col1, col2 = st.columns(2)
     with col1:
-        st.metric("XP Total", st.session_state.user_xp)
+        st.metric("⭐ XP Total", st.session_state.user_xp, delta="+150 aujourd'hui")
     with col2:
-        st.metric("Moyenne générale", f"{calculate_moyenne_generale()}/20")
+        st.metric("📈 Moyenne générale", f"{calculate_moyenne_generale()}/20")
     
     st.markdown("---")
-    st.markdown("### 📊 Statistiques")
-    st.metric("Temps de révision", "32 heures")
-    st.metric("Fiches consultées", "45")
-    st.metric("Quiz complétés", "12")
-    st.metric("Classement", "342 / 15 000 étudiants")
+    st.markdown("### 📊 Statistiques d'apprentissage")
+    
+    # Métriques
+    col1, col2, col3, col4 = st.columns(4)
+    with col1:
+        st.metric("⏱️ Heures", "32")
+    with col2:
+        st.metric("📚 Fiches", "45")
+    with col3:
+        st.metric("📝 Quiz", "12")
+    with col4:
+        st.metric("🏆 Classement", "342")
     
     st.markdown("---")
     st.markdown("### 🎯 Objectifs personnels")
@@ -374,16 +418,21 @@ elif selected == "👤 Profil":
     objectifs = [
         "📈 Améliorer la moyenne en Maths (12.5 → 15)",
         "📚 Terminer 30 fiches ce mois",
-        "🎯 Réussir l'épreuve de Physique avec 14/20 minimum"
+        "🎯 Réussir l'épreuve de Physique avec 14/20 minimum",
+        "⭐ Atteindre 5000 XP d'ici la fin du mois"
     ]
+    
     for obj in objectifs:
-        st.checkbox(obj, value=False)
+        if st.checkbox(obj, key=f"goal_{obj[:20]}"):
+            st.success(f"🎉 Objectif en cours : {obj}")
 
 # --- FOOTER ---
 st.markdown("---")
 st.markdown(
     "<div style='text-align: center; color: #999; font-size: 12px; padding: 20px;'>"
-    "📱 Najat - Bac Maroc | L'app de révision n°1 | +3 points de moyenne ✨"
+    "📱 <strong>Najat - Bac Maroc</strong> | L'app de révision n°1<br>"
+    "✨ +3 points de moyenne garantis ✨<br>"
+    "© 2026 - Tous droits réservés"
     "</div>",
     unsafe_allow_html=True
 )
