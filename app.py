@@ -1,5 +1,5 @@
 # app.py
-# Application Najat - Bac Maroc pour Streamlit Cloud
+# Application Najah - Bac Maroc pour Streamlit Cloud
 # Version corrigée
 
 import streamlit as st
@@ -9,7 +9,7 @@ from streamlit_option_menu import option_menu
 
 # Configuration de la page - CORRIGÉE
 st.set_page_config(
-    page_title="Najat - Bac Maroc",
+    page_title="Najah - Bac Maroc",
     page_icon="📚",
     layout="centered",  # Changé de "mobile" à "centered"
     initial_sidebar_state="collapsed"  # Ce paramètre existe bien
